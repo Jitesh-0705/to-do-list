@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            gap: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .header {
+            width: 600px;
+            padding: 10px;
+            box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+            background-color: rgb(23, 100, 216);
+        }
+
+        .title {
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .inp {
+            margin-bottom: 10px;
+            gap: 10px;
+            display: flex;
+        }
+
+        .input {
+            width: 430px;
+            height: 30px;
+            border: none;
+            padding: 5px;
+            background-color: #f0f0f0;
+        }
+
+        #addTaskBtn {
+            width: 100px;
+            height: 40px;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            background-color: #4CAF50;
+        }
+
+        .input:hover,
+        #addTaskBtn:hover {
+            box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+            scale: 1.02;
+            transition: all 0.3s ease-in-out;
+            transform: translate(0, -3px);
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        .main {
+            width: 600px;
+            min-height: fit-content;
+            box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+            background-color: rgb(223, 223, 223);
+            padding: 10px;
+        }
+        i:hover{
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">
+                <h1>To-Do List</h1>
+            </div>
+            <div class="inp"><input type="text" id="taskInput" placeholder="Enter a new task" class="input">
+                <button id="addTaskBtn">Add Task</button>
+            </div>
+
+        </div>
+        <div class="main">
+        </div>
+    </div>
+    <script>
+        const taskInput = document.getElementById("taskInput");
+        const addTaskBtn = document.getElementById("addTaskBtn");
+        const main = document.querySelector(".main");
+        addTaskBtn.onclick=function(){
+            if(taskInput.value.trim()!==""){
+                const taskDiv=document.createElement("div");
+                taskDiv.style.display="flex";
+                taskDiv.style.alignItems="center";
+                taskDiv.style.padding="10px";
+                taskDiv.style.border="1px solid #ccc";
+                taskDiv.style.marginBottom="10px";
+                taskDiv.style.backgroundColor="white";
+                const inp=document.createElement("input");
+                inp.type="checkbox";
+                inp.style.marginRight="10px";
+                inp.onchange=function(){
+                    if(this.checked){
+                        taskText.style.textDecoration="line-through";
+                        taskText.style.color="gray";
+                    }else{
+                        taskText.style.textDecoration="none";
+                        taskText.style.color="black";
+                    }
+                }
+                const taskText=document.createElement("span");
+                taskText.textContent=taskInput.value;
+                const deleteBtn=document.createElement("button");
+                deleteBtn.innerHTML='<i class="fa fa-close"></i>';
+                deleteBtn.style.border="none";
+                deleteBtn.style.backgroundColor="transparent";
+                deleteBtn.style.marginLeft="auto";
+                deleteBtn.style.cursor="pointer";
+                deleteBtn.onclick=function(){
+                    main.removeChild(taskDiv);
+                }
+                taskDiv.appendChild(inp);
+                taskDiv.appendChild(taskText);
+                taskDiv.appendChild(deleteBtn);
+                main.appendChild(taskDiv);
+                taskInput.value="";
+            }else{
+                alert("Please enter a task");
+            }
+        }
+        
+    </script>
+</body>
+
+</html>
